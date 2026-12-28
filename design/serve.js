@@ -1,9 +1,9 @@
-// Local preview of the design mockups: node design/serve.js, then http://localhost:4310/v5.html
+// Local preview of the design mockups: node design/serve.js, then http://localhost:4310/v4.html
 const http = require('http'), fs = require('fs'), path = require('path');
 const types = { '.html': 'text/html; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png', '.mp4': 'video/mp4' };
 http.createServer((req, res) => {
   const name = decodeURIComponent(req.url.split('?')[0]);
-  const file = path.join(__dirname, name === '/' ? 'v5.html' : name);
+  const file = path.join(__dirname, name === '/' ? 'v4.html' : name);
   const type = types[path.extname(file)];
   if (!type || !file.startsWith(__dirname + path.sep) || !fs.existsSync(file)) return res.writeHead(404).end();
   const size = fs.statSync(file).size;
