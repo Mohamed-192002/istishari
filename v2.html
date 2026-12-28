@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المستشفى الاستشاري التخصصي، بغداد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0F2436; --ink:#14283A; --brass:#D9992F; --brass-deep:#8A5712; --walnut:#5A3520;
+  --blue:#2A66B2; --marble:#E9ECEE; --soft:#4B5C6B;
+  --pad:clamp(20px,6vw,104px);
+  --hand:"Aref Ruqaa",serif; --text:"IBM Plex Sans Arabic",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--text);font-size:18px;line-height:1.85;color:var(--ink);background:#fff;overflow-x:clip}
+a{color:inherit}
+a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:4px}
+h1,h2,.say,.hand{font-family:var(--hand);font-weight:700;line-height:1.5}
+h2{font-size:clamp(40px,5vw,76px);line-height:1.4}
+.tel{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.call{display:inline-block;text-decoration:none;font-weight:600;font-size:19px;line-height:1.4;padding:15px 30px;border-radius:40px;background:var(--night);color:#fff}
+.call:hover{background:var(--blue)}
+
+/* ---------- Dusk ---------- */
+.dusk{position:relative;overflow:hidden;height:max(620px,100svh);max-height:1080px;background:#FFD679 url(img/dusk.jpg) left bottom/auto 100% no-repeat}
+.bar{position:absolute;inset:0 0 auto;padding-inline:var(--pad);display:flex;align-items:flex-start;gap:34px;z-index:3}
+.plaque{background:#fff;padding:22px 20px 16px;border-radius:0 0 18px 18px;display:block}
+.plaque img{display:block;height:58px}
+.bar nav{display:flex;gap:28px;padding-top:32px;font-weight:600;color:#0A1A29}
+.bar nav a{text-decoration:none}
+.bar nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.welcome{position:absolute;right:var(--pad);top:clamp(132px,21svh,230px);width:clamp(350px,calc(100vw - var(--pad) - 86svh),780px);z-index:2}
+.welcome h1{font-size:clamp(56px,min(8vw,15svh),128px);line-height:1.32}
+.now{font-size:clamp(18px,1.5vw,22px);font-weight:500;line-height:1.7}
+.welcome .go{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:clamp(16px,3svh,34px)}
+.welcome .go a:last-child{font-weight:600;text-underline-offset:7px;text-decoration-thickness:2px}
+
+/* The facade's folded brass ribbon */
+.ribbon{display:block;width:100%;min-width:1000px;position:relative;pointer-events:none}
+.dusk .ribbon{position:absolute;bottom:-2px;left:0;z-index:1;height:min(18.2vw,31svh)}
+
+main>section{padding:clamp(72px,9vw,140px) var(--pad)}
+
+/* ---------- Finder, as a sentence ---------- */
+.ask{padding-top:clamp(40px,5vw,80px)!important}
+.say{font-size:clamp(34px,5vw,78px);line-height:1.75}
+.say select{font:inherit;color:var(--blue);background:none;border:0;border-bottom:4px solid var(--brass);border-radius:0;padding:0 6px;margin-inline:4px;appearance:none;cursor:pointer;max-width:100%;line-height:1.45;height:1.6em;field-sizing:content}
+.say select:hover{background:#FFF3DC}
+.say option{font:500 18px var(--text);color:var(--ink)}
+.reply{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:clamp(20px,2.4vw,36px);font-size:clamp(20px,1.7vw,25px)}
+.reply strong{font-weight:600}
+.every{margin-top:clamp(56px,7vw,100px);display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:20px 48px}
+.every h3{font-family:var(--hand);font-size:30px;line-height:1.5}
+.every p{font-size:clamp(18px,1.45vw,22px);line-height:2.15;color:var(--soft)}
+.every b{font-weight:600;color:var(--ink)}
+
+/* ---------- Lobby with handwritten notes ---------- */
+.lobby{padding:0!important;position:relative;background:var(--night)}
+.lobby img{display:block;width:100%;height:clamp(440px,56vw,860px);object-fit:cover;object-position:40% 60%}
+.lobby h2{position:absolute;right:var(--pad);top:clamp(20px,3vw,48px);color:#fff;text-shadow:0 2px 24px rgba(10,20,35,.75)}
+.note{position:absolute;color:#fff;font-family:var(--hand);font-size:clamp(23px,2.2vw,35px);line-height:1.4;text-shadow:0 1px 10px rgba(8,16,30,.9),0 0 3px rgba(8,16,30,.6)}
+.note svg{position:absolute;width:clamp(48px,6vw,92px);overflow:visible;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgba(8,16,30,.8))}
+
+/* ---------- Doctors ---------- */
+.docs{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,5vw,88px);align-items:center}
+.docs p{margin-top:20px;font-size:20px;color:var(--soft);max-width:42ch}
+.docs p a{font-weight:600;color:var(--blue);text-underline-offset:6px}
+.docs .count{color:var(--ink);font-family:var(--hand);font-size:clamp(25px,2.3vw,36px);line-height:1.75}
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.reels a{display:block;border-radius:14px;overflow:hidden;position:relative}
+.reels a:nth-child(2){margin-top:64px}
+.reels a:nth-child(3){margin-top:20px}
+.reels img{display:block;width:100%;aspect-ratio:25/33;object-fit:cover;object-position:50% 100%;transition:transform .5s}
+.reels a:hover img{transform:scale(1.035)}
+
+/* ---------- The visit ---------- */
+.visit{padding-inline:0!important;padding-bottom:clamp(60px,7vw,110px)!important;background:var(--marble);overflow:hidden}
+.visit h2{padding-inline:var(--pad)}
+.visit .ribbon{margin-top:-1.5vw}
+.visit ol{list-style:none;padding:0 var(--pad);display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(18px,2.4vw,44px);margin-top:-8.4vw;position:relative}
+.visit li{padding-top:calc((5 - var(--i))*1.75vw)}
+.visit h3{font-family:var(--hand);font-size:clamp(28px,2.7vw,42px);line-height:1.45;margin-bottom:10px}
+.visit li p{font-size:17.5px;color:var(--soft);line-height:1.8}
+
+/* ---------- Questions ---------- */
+.qs{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,88px)}
+.qs details{border-bottom:1.5px solid #CBD3D9}
+.qs summary{list-style:none;cursor:pointer;font-family:var(--hand);font-weight:700;font-size:clamp(25px,2.2vw,34px);line-height:1.5;padding:16px 0;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary svg{flex:none;width:22px;fill:none;stroke:var(--brass);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.qs details[open] summary svg{transform:rotate(180deg)}
+.qs summary:hover{color:var(--blue)}
+.qs details p{padding-bottom:24px;color:var(--soft);max-width:60ch;font-size:19px}
+
+/* ---------- Night, directions ---------- */
+.way{background:var(--night);color:#fff;position:relative;padding:0!important;display:grid;grid-template-columns:7fr 6fr;align-items:stretch}
+.way>div{padding:clamp(64px,8vw,130px) var(--pad)}
+.way .big{font-family:var(--hand);font-weight:700;font-size:clamp(54px,7.4vw,120px);line-height:1.35;color:#FFD07A;margin-bottom:clamp(18px,2.4vw,38px)}
+.way h2{font-size:clamp(26px,2.4vw,36px);font-weight:400}
+.way p{font-size:20px;max-width:40ch;color:#C9D5DF}
+.way .nums{margin:30px 0 34px;font-size:clamp(25px,2.4vw,36px);font-weight:600;line-height:1.6}
+.way .nums a{text-decoration:none;display:block;width:max-content}
+.way .nums a:hover{color:#FFD07A}
+.way .call{background:#FFD07A;color:var(--night)}
+.way .call:hover{background:#fff}
+.way figure{margin:0;min-height:340px;background:url(img/tower.jpg) 30% 68%/cover}
+footer{background:var(--night);color:#C9D5DF;padding:24px var(--pad) 34px;display:flex;flex-wrap:wrap;gap:8px 30px;font-size:16px;border-top:1px solid #2B4356}
+footer span{margin-inline-end:auto}
+footer a{text-underline-offset:5px}
+
+.menu{display:none}
+@media (max-width:1180px){
+  .bar>nav{display:none}
+  .menu{display:block;margin-inline-start:auto;padding-top:18px;position:relative}
+  .menu summary{list-style:none;cursor:pointer;font-weight:600;background:#fff;border-radius:40px;padding:9px 22px;color:var(--ink)}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu nav{position:absolute;left:0;top:calc(100% + 10px);padding:14px 26px;background:var(--night);color:#fff;border-radius:18px;display:grid;gap:0;width:max-content;font-family:var(--hand);font-size:27px;font-weight:700}
+  .menu nav a{padding:7px 0}
+}
+/* Narrow or portrait screens: sky and text first, building below */
+@media (max-width:820px),(max-aspect-ratio:5/4){
+  .dusk{height:auto;max-height:none;background:linear-gradient(#8B8A92,#C0AC9E 38%,#F3CB9A 78%,#FFD98A);padding-bottom:0}
+  .plaque{padding:16px 16px 12px}.plaque img{height:48px}
+  .welcome{position:static;width:auto;padding:124px var(--pad) 26px}
+  .welcome h1{font-size:clamp(50px,16.4vw,96px)}
+  .dusk .ribbon{position:relative;bottom:auto;height:auto;margin:-46px 0 -74px}
+  .dusk .base{display:none}
+  .dusk::after{content:"";display:block;aspect-ratio:1/.92;width:100%;max-height:56svh;background:url(img/facade.jpg) center 88%/cover}
+}
+@media (max-width:820px){
+  body{font-size:17px}
+  .every,.docs,.qs,.way{grid-template-columns:1fr}
+  .say{line-height:1.85}
+  .lobby img{height:560px;object-position:36% 60%}
+  .note.lift{display:none}
+  .reels{gap:8px}.reels a{border-radius:10px}.reels a:nth-child(2){margin-top:30px}
+  .visit ol{grid-template-columns:1fr;margin-top:0;gap:22px}
+  .visit li{padding-top:0;padding-inline-start:calc(var(--i)*13px)}
+  .visit .ribbon{margin:0 0 -10px}
+  .way figure{order:-1;min-height:300px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reels img,.qs summary svg{transition:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#C98A2B"/><stop offset=".2" stop-color="#F6CB7C"/><stop offset=".37" stop-color="#D79A3C"/><stop offset=".56" stop-color="#FFE0A0"/><stop offset=".74" stop-color="#C5842A"/><stop offset="1" stop-color="#EDB95F"/></linearGradient>
+    <linearGradient id="fold" x1="0" x2="1"><stop offset="0" stop-color="#7C4B10" stop-opacity=".5"/><stop offset="1" stop-color="#7C4B10" stop-opacity="0"/></linearGradient>
+    <pattern id="holes" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(7)"><circle cx="3" cy="3" r="2.5" fill="#6B400C"/><circle cx="8.5" cy="8.5" r="1.7" fill="#6B400C"/></pattern>
+    <linearGradient id="hf" x1="0" x2="1"><stop offset=".1" stop-color="#000"/><stop offset=".25" stop-color="#fff"/><stop offset=".45" stop-color="#666"/><stop offset=".53" stop-color="#000"/><stop offset=".66" stop-color="#ddd"/><stop offset=".85" stop-color="#fff"/><stop offset=".95" stop-color="#000"/></linearGradient>
+    <mask id="hm"><rect width="1600" height="300" fill="url(#hf)"/></mask>
+    <path id="band" d="M0 18C210 10 370 66 560 112S900 118 1110 150S1430 226 1600 214V262C1420 284 1290 262 1110 224S760 196 560 160S190 116 0 98Z"/>
+    <g id="rib"><use href="#band" fill="url(#brass)"/><path d="M560 112C690 142 900 118 1110 150V224C930 190 760 196 560 160Z" fill="url(#fold)"/><g mask="url(#hm)"><use href="#band" fill="url(#holes)"/></g></g>
+  </defs>
+</svg>
+
+<header class="dusk">
+  <div class="bar">
+    <a class="plaque" href="#"><img src="img/logo.png" alt="المستشفى الاستشاري التخصصي"></a>
+    <nav aria-label="القائمة الرئيسية"><a href="#doctor">أدوّر طبيب</a><a href="#people">أطباؤنا</a><a href="#visit">يوم زيارتك</a><a href="#questions">قبل ما تجي</a><a href="#way">وين إحنا</a></nav>
+    <details class="menu"><summary>القائمة</summary><nav aria-label="قائمة الموبايل"><a href="#doctor">أدوّر طبيب</a><a href="#people">أطباؤنا</a><a href="#visit">يوم زيارتك</a><a href="#questions">قبل ما تجي</a><a href="#way">وين إحنا</a></nav></details>
+  </div>
+  <div class="welcome">
+    <p class="now" id="now">الطوارئ مفتوحة هسه، وكل ساعة.</p>
+    <h1>بابنا مفتوح،<br>بأي ساعة.</h1>
+    <div class="go"><a class="call" href="tel:+9647716171616">اتصل <span class="tel">0771 617 1616</span></a><a href="#doctor">أدوّر طبيب</a></div>
+  </div>
+  <svg class="ribbon" viewBox="0 0 1600 290" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M0 90C190 108 370 112 560 152S930 180 1110 216S1420 276 1600 254V290H0Z" fill="#fff"/><use href="#rib"/></svg>
+</header>
+
+<main>
+<section class="ask" id="doctor">
+  <p class="say"><label for="who">أريد طبيب</label><select id="who"></select>، <label for="what">والمشكلة بـ</label><select id="what"></select>.</p>
+  <div class="reply"><p aria-live="polite">زين، تحتاج <strong id="dept"></strong>.</p><a class="call" href="tel:+9647716171616">اتصل واحجز</a></div>
+  <div class="every">
+    <h3>أو دوّر بكل الاختصاصات</h3>
+    <p><b>للأطفال:</b> القلب، الجهاز التنفسي، الكلى، الغدد الصم، وجراحة الأطفال. <b>الباطنية:</b> القلب، الجهاز التنفسي، الكلى، الغدد الصم، السكري، الجهاز الهضمي، الجملة العصبية، والفسلجة العصبية. <b>الجراحة:</b> العامة، المنظارية، البولية، الأعصاب، الصدر والأوعية الدموية، العظام والكسور، والأنف والأذن والحنجرة. <b>للنساء:</b> النسائية والتوليد، والعقم وأطفال الأنابيب. <b>وعدنا هم:</b> الأسنان، الجلدية، والتغذية.</p>
+  </div>
+</section>
+
+<section class="lobby">
+  <img src="img/lobby.jpg" alt="صالة الاستقبال: قنفة زرقاء طويلة، مقاعد ملونة، رفوف خشب مضاءة ومصعد">
+  <h2>أول ما تدخل</h2>
+  <p class="note" style="left:31%;top:49%">القنفة الزرگة،<br>تكفي العائلة كلها<svg viewBox="0 0 90 60" style="top:88%;left:-14%"><path d="M78 4C62 34 40 44 10 50M24 38L9 50l18 7"/></svg></p>
+  <p class="note lift" style="left:70%;top:29%">المصعد<svg viewBox="0 0 90 60" style="top:86%;right:62%;width:54px"><path d="M80 4C70 30 46 42 12 46M26 34L11 46l17 9"/></svg></p>
+</section>
+
+<section class="docs" id="people">
+  <div>
+    <h2>أطباؤنا يسولفون وياك، مو بس يكتبون وصفة</h2>
+    <p class="count">45 طبيب، 28 اختصاص، و25 عيادة. كلهم بمبنى واحد.</p>
+    <p>شوفهم يشرحون عن الكسور والتغذية وغيرها، بكلام مفهوم، على <a href="https://www.instagram.com/istishari.hospital">إنستغرام المستشفى</a>.</p>
+  </div>
+  <div class="reels">
+    <a href="https://www.instagram.com/istishari.hospital"><img src="img/doc1.jpg" alt="فيديو: أخطاء ممكن تخلي الكسر أسوأ"></a>
+    <a href="https://www.instagram.com/istishari.hospital"><img src="img/doc2.jpg" alt="فيديو: 25 سنة قصر بالرجل"></a>
+    <a href="https://www.instagram.com/istishari.hospital"><img src="img/doc3.jpg" alt="فيديو: لتاكل بالليل، وزنك راح يزيد"></a>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <h2>شنو يصير من توصل؟</h2>
+  <svg class="ribbon" viewBox="0 0 1600 290" aria-hidden="true"><use href="#rib"/></svg>
+  <ol>
+    <li style="--i:0"><h3>نستقبلك</h3><p>تنطينا اسمك وشنو عندك، ونوصلك للعيادة الصحيحة.</p></li>
+    <li style="--i:1"><h3>يسمعك الطبيب</h3><p>احچي كلشي تحس بيه، حتى لو تشوفه بسيط.</p></li>
+    <li style="--i:2"><h3>نعرف السبب</h3><p>التحاليل والسونار بنفس المبنى، ما تحتاج تطلع لمكان ثاني.</p></li>
+    <li style="--i:3"><h3>نبدي العلاج</h3><p>أطباء من أكثر من اختصاص يتفقون على خطة وحدة.</p></li>
+    <li style="--i:4"><h3>ونبقى وياك</h3><p>نتابع حالتك ورا العلاج، مو بس يوم الزيارة.</p></li>
+  </ol>
+</section>
+
+<section class="qs" id="questions">
+  <h2>قبل ما تجي</h2>
+  <div>
+    <details open><summary>التأمين مالتي يمشي عدكم؟<svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></summary><p>نستقبل تأمين المستشفى الخاص، وتأمين شركة الحمراء، وتأمين وزارة العمل. إذا عندك غيرهم، اتصل ونگلك قبل ما تجي.</p></details>
+    <details><summary>أكدر أسوي تحاليلي عدكم؟<svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></summary><p>إي. المختبر يسوي الفحوصات الأساسية والمتقدمة، وعدنا أجهزة سونار من سيمنز.</p></details>
+    <details><summary>ألگى الدوا بصيدليتكم؟<svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></summary><p>صيدليتنا بيها الأدوية الأساسية والنادرة، والأدوية الهرمونية والتخصصية.</p></details>
+    <details><summary>جاي ويا مريض، أكو مكان آكل بيه؟<svg viewBox="0 0 24 24"><path d="M4 8l8 8 8-8"/></svg></summary><p>أكو كافتيريا ومطعم داخل المستشفى، للمرضى وللي وياهم.</p></details>
+  </div>
+</section>
+
+<section class="way" id="way">
+  <div>
+    <h2>گول للسايق:</h2>
+    <p class="big">مقابل صاج الريف</p>
+    <p>المنصور، 14 رمضان، بغداد. تشوف المبنى من بعيد، الشرايط الذهبية تلمع عليه وقت المغرب.</p>
+    <div class="nums"><a class="tel" href="tel:+9647716171616">0771 617 1616</a><a class="tel" href="tel:+9647716181616">0771 618 1616</a></div>
+    <a class="call" href="https://www.google.com/maps/search/?api=1&query=المستشفى+الاستشاري+التخصصي+المنصور+بغداد" target="_blank" rel="noopener">افتح الخريطة</a>
+  </div>
+  <figure role="img" aria-label="واجهة المستشفى وقت المغرب"></figure>
+</section>
+</main>
+
+<footer><span>المستشفى الاستشاري التخصصي. تميّزٌ في الطب، إنسانيةٌ في الرعاية، وثقةٌ في كل خطوة.</span><a href="mailto:info@ish-iq.com">info@ish-iq.com</a><a href="https://www.facebook.com/alistishari.hospital">فيسبوك</a><a href="https://www.instagram.com/istishari.hospital">إنستغرام</a></footer>
+
+<script>
+// Live Baghdad time in the greeting
+const now=document.getElementById('now');
+function tick(){
+  const [h,m]=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baghdad',hour:'2-digit',minute:'2-digit'}).format(new Date()).split(':').map(Number);
+  const hi=h>=4&&h<12?'صباح الخير':'مساء الخير';
+  const part=h<4?'بالليل':h<12?'الصبح':h<15?'الظهر':h<18?'العصر':'بالليل';
+  now.textContent=`${hi}. الساعة هسه ${h%12||12}:${String(m).padStart(2,'0')} ${part} ببغداد، والطوارئ مفتوحة.`;
+}
+tick();setInterval(tick,15000);
+
+const menu=document.querySelector('.menu');menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false});
+
+// Sentence finder: [who, isChild] and [problem, adult department, child department]
+const WHO=[['إلي',0],['لأمي',0],['لأبوي',0],['لابني الصغير',1],['لبنتي الصغيرة',1]];
+const WHAT=[['القلب','طبيب أمراض القلب','طبيب قلب الأطفال'],['النفَس والصدر','طبيب الجهاز التنفسي','طبيب الجهاز التنفسي للأطفال'],['الكلى','طبيب أمراض الكلى','طبيب كلى الأطفال'],['السكري والغدد','طبيب الغدد الصم والسكري','طبيب الغدد الصم للأطفال'],['المعدة والهضم','طبيب الجهاز الهضمي'],['العظام أو كسر','جرّاح العظام والكسور'],['الأعصاب','طبيب الجملة العصبية'],['الأذن أو الأنف أو الحنجرة','طبيب الأنف والأذن والحنجرة'],['الأسنان','طبيب الأسنان'],['الجلد','طبيب الجلدية'],['التغذية والوزن','اختصاصي التغذية']];
+const who=document.getElementById('who'),what=document.getElementById('what'),dept=document.getElementById('dept');
+who.innerHTML=WHO.map((w,i)=>`<option value="${i}">${w[0]}</option>`).join('');
+what.innerHTML=WHAT.map((w,i)=>`<option value="${i}">${w[0]}</option>`).join('');
+who.value=1;
+function answer(){const w=WHAT[what.value];dept.textContent=(WHO[who.value][1]&&w[2])||w[1]}
+who.onchange=what.onchange=answer;answer();
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المستشفى الاستشاري التخصصي، بغداد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1538; --blue:#2A66B2; --cyan:#24B9DE; --mist:#EDF3F8; --line:#C9D7E5;
+  --slate:#46536F; --alert:#B3202E;
+  --pad:clamp(20px,5vw,80px);
+  --gap:5px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Changa,sans-serif;font-weight:400;font-size:18px;line-height:1.75;color:var(--navy);background:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+h2{font-weight:600;font-size:clamp(32px,3.7vw,54px);line-height:1.35;text-wrap:balance}
+h3{font-weight:600;font-size:23px;line-height:1.5}
+p{color:var(--slate);max-width:62ch;text-wrap:pretty}
+.tel{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Header */
+.top{position:sticky;top:0;z-index:10;background:#fff;height:84px;padding-inline:var(--pad);display:flex;align-items:center;gap:40px}
+.top img{height:54px;display:block}
+.top nav{display:flex;gap:30px;margin-inline-end:auto;font-size:17px}
+.top nav a{padding-block:6px;border-bottom:3px solid transparent}
+.top nav a:hover{border-color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:8px 24px;font-weight:600;font-size:18px;background:var(--navy);color:#fff}
+.btn:hover{background:var(--blue)}
+.btn.ghost{background:none;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+
+/* Hero: the logo's staircase, each tile a window on the building */
+.hero{--t:clamp(170px,min(calc((100vw - var(--pad) - 330px)/4),calc((100svh - 84px)/3 - 5px)),330px);position:relative;height:calc(var(--t)*3 + var(--gap)*2);min-height:560px}
+.stair{position:absolute;left:0;bottom:0;width:calc(var(--t)*4 + var(--gap)*3);height:calc(var(--t)*3 + var(--gap)*2);pointer-events:none}
+.tile{position:absolute;width:var(--t);height:var(--t);left:calc(var(--c)*(var(--t) + var(--gap)));top:calc(var(--r)*(var(--t) + var(--gap)));
+  background:url(img/facade.jpg) calc(var(--c)*-1*(var(--t) + var(--gap))) calc(var(--r)*-1*(var(--t) + var(--gap)))/calc(var(--t)*3 + var(--gap)*2);
+  animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n)*90ms)}
+@keyframes rise{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+.cross{background:var(--blue);display:grid;place-items:center;color:#fff}
+.cross svg{width:46%}
+.hero-text{position:absolute;inset-block:0;right:var(--pad);left:0;pointer-events:none}
+.hero-text>*{pointer-events:auto}
+.hero h1{font-weight:600;font-size:clamp(40px,min(5.5vw,calc(var(--t)*.31)),84px);line-height:1.68;padding-top:calc(var(--t)*.04)}
+.hero h1 span{display:block;width:max-content}
+.hero-foot{position:absolute;right:0;bottom:0;width:calc(100vw - var(--pad) - var(--t)*4 - 60px);max-width:420px;min-width:220px;height:var(--t);display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding-bottom:6px}
+.hero-foot p{font-size:18px;line-height:1.65}
+
+section{padding:clamp(72px,9vw,136px) var(--pad)}
+
+/* About */
+.about{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,96px);align-items:end}
+.about p{font-size:20px;margin-top:22px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 40px;margin:0}
+.facts div{border-top:3px solid var(--cyan);padding-top:10px}
+.facts dd{margin:0;font-weight:500;font-size:clamp(44px,5vw,72px);line-height:1.15;color:var(--blue)}
+.facts dt{font-size:18px}
+.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.lobby{padding:0}
+.lobby img{display:block;width:100%;height:clamp(280px,46vw,680px);object-fit:cover;object-position:30% 70%}
+
+/* Specialties */
+.spec-head{display:grid;grid-template-columns:1fr minmax(280px,460px);gap:32px;align-items:end;margin-bottom:28px}
+.search label{display:block;font-weight:500;margin-bottom:6px}
+.search input{width:100%;height:58px;padding:0 18px;font:500 19px Changa,sans-serif;color:var(--navy);background:var(--mist);border:0;border-bottom:3px solid var(--blue);border-radius:0}
+.search input::placeholder{color:#5D6B86}
+.groups{display:flex;flex-wrap:wrap;gap:var(--gap);margin-bottom:34px}
+.groups button{font:500 17px Changa,sans-serif;color:var(--navy);background:var(--mist);border:0;min-height:46px;padding:4px 20px;cursor:pointer}
+.groups button:hover{background:#DCE8F2}
+.groups button[aria-pressed=true]{background:var(--blue);color:#fff}
+.specs{list-style:none;padding:0;columns:3;column-gap:clamp(24px,4vw,64px)}
+.specs li{break-inside:avoid;border-bottom:1px solid var(--line);padding:11px 0;font-weight:500;font-size:clamp(19px,1.65vw,24px);line-height:1.5}
+.specs li[hidden]{display:none}
+.none{font-size:20px}
+.none a{color:var(--blue);font-weight:600}
+
+/* Journey: five steps climbing */
+.journey{background:var(--mist);padding-bottom:0}
+.journey>p{font-size:20px;margin-top:14px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap);align-items:end;margin:-40px calc(var(--pad)*-1) 0}
+.steps li{height:calc(190px + var(--i)*74px);padding:22px clamp(16px,2vw,32px);display:flex;flex-direction:column;background:var(--bg);color:var(--fg)}
+.steps b{font-weight:400;font-size:20px;line-height:1.3}
+.steps h3{font-size:clamp(24px,2.3vw,34px)}
+.steps p{color:inherit;font-size:17px;line-height:1.6}
+
+/* Services */
+.er{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(24px,4vw,64px);align-items:center;background:var(--alert);color:#fff;padding:clamp(28px,3.6vw,52px) clamp(24px,4vw,60px);margin-bottom:64px}
+.er strong{font-weight:500;font-size:clamp(84px,11vw,168px);line-height:.95}
+.er h2{font-size:clamp(28px,3vw,42px)}
+.er p{color:#fff;margin-top:6px}
+.er .btn{background:#fff;color:var(--alert);font-size:22px;min-height:62px}
+.er .btn:hover{background:var(--navy);color:#fff}
+.serv{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px)}
+.serv dl{margin:0}
+.serv dl div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.serv dl div:first-child{padding-top:8px}
+.serv dt{font-weight:600;font-size:23px;line-height:1.5;color:var(--blue)}
+.serv dd{margin:0;color:var(--slate)}
+
+/* Insurance */
+.ins{padding-top:0;display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px)}
+.ins ul{list-style:none;padding:0}
+.ins li{font-weight:500;font-size:clamp(22px,2.2vw,30px);line-height:1.5;padding:14px 0;border-bottom:1px solid var(--line)}
+.ins p{margin-top:16px}
+
+/* Contact */
+.contact{background:var(--navy);color:#fff;padding:0;display:grid;grid-template-columns:7fr 6fr}
+.contact>div{padding:clamp(56px,7vw,104px) var(--pad)}
+.contact img{width:100%;height:auto;display:block;align-self:end}
+.contact dl{margin:34px 0}
+.contact dl div{padding:14px 0;border-bottom:1px solid #33416B}
+.contact dt{color:#A9BBD6;font-size:17px}
+.contact dd{margin:0;font-weight:500;font-size:clamp(20px,1.9vw,27px);line-height:1.5}
+.contact dd a:hover{color:var(--cyan)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.contact .btn{background:var(--cyan);color:var(--navy)}
+.contact .btn:hover{background:#fff}
+.contact .btn.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.contact .btn.ghost:hover{background:#fff;color:var(--navy)}
+footer{padding:26px var(--pad);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;font-size:16px;color:var(--slate)}
+footer nav{display:flex;gap:24px;margin-inline-start:auto}
+footer a:hover{color:var(--blue)}
+
+.menu{display:none}
+@media (min-width:821px) and (max-width:1280px){
+  .hero{--t:clamp(160px,min(20.4vw,calc((100svh - 84px)/3 - 5px)),270px)}
+  .cross{display:none}
+  .hero-foot{width:calc(100vw - var(--pad) - var(--t)*3 - 60px)}
+}
+@media (max-width:1100px){
+  .top{gap:12px}.top>nav{display:none}.top>.btn{margin-inline-start:auto}
+  .menu{display:block}
+  .menu summary{list-style:none;cursor:pointer;min-height:46px;display:grid;place-items:center;padding:4px 14px;font-weight:600;background:var(--mist)}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu nav{position:absolute;inset-inline:0;top:100%;background:var(--navy);color:#fff;display:grid;gap:0;padding:12px var(--pad) 24px}
+  .menu nav a{font-size:22px;font-weight:500;padding:12px 0;border-bottom:1px solid #33416B}
+}
+@media (max-width:820px){
+  body{font-size:17px}
+  .top{height:72px}.top img{height:46px}.top .btn{min-height:46px;padding:4px 16px;font-size:17px}
+  .hero{--t:calc((100vw - var(--gap)*2)/3);height:auto;min-height:0;display:flex;flex-direction:column}
+  .hero-text{position:static;padding:20px var(--pad) 0}
+  .hero h1{font-size:clamp(30px,9.7vw,60px);padding:0;line-height:1.62}
+  .hero-foot{position:static;width:auto;max-width:none;height:auto;padding:14px 0 28px}
+  .stair{position:relative;width:100vw}
+  .cross{--c:2!important;--r:1!important}
+  .about,.spec-head,.serv,.ins,.contact{grid-template-columns:1fr}
+  .specs{columns:1}
+  .steps{grid-template-columns:1fr;margin-top:36px;gap:0}
+  .steps li{height:auto;min-height:118px;padding:18px var(--pad);margin-inline-start:calc((4 - var(--i))*7vw)}
+  .er{grid-template-columns:1fr;gap:14px}
+  .serv dl div{grid-template-columns:1fr;gap:2px}
+  .contact img{order:-1}
+  footer nav{margin:0}
+}
+@media (prefers-reduced-motion:reduce){.tile{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a href="#home"><img src="img/logo.png" alt="المستشفى الاستشاري التخصصي"></a>
+  <nav aria-label="القائمة الرئيسية">
+    <a href="#about">عن المستشفى</a><a href="#specialties">التخصصات</a><a href="#journey">رحلة المريض</a><a href="#services">الخدمات</a><a href="#insurance">التأمين</a><a href="#contact">الموقع والتواصل</a>
+  </nav>
+  <a class="btn" href="tel:+9647716171616">اتصل بنا</a>
+  <details class="menu"><summary>القائمة</summary><nav aria-label="قائمة الموبايل"><a href="#about">عن المستشفى</a><a href="#specialties">التخصصات</a><a href="#journey">رحلة المريض</a><a href="#services">الخدمات</a><a href="#insurance">التأمين</a><a href="#contact">الموقع والتواصل</a></nav></details>
+</header>
+
+<main>
+<div class="hero" id="home">
+  <div class="hero-text">
+    <h1><span>تميّزٌ في الطب،</span><span>إنسانيةٌ في الرعاية،</span><span>وثقةٌ في كل خطوة.</span></h1>
+    <div class="hero-foot">
+      <p>28 تخصصًا طبيًا في مبنى واحد، في المنصور ببغداد. الطوارئ مفتوحة 24 ساعة.</p>
+      <a class="btn" href="#specialties">ابحث عن تخصص</a>
+      <a class="btn ghost" href="tel:+9647716171616"><span class="tel">0771 617 1616</span></a>
+    </div>
+  </div>
+  <div class="stair" role="img" aria-label="واجهة المستشفى الاستشاري التخصصي عند الغروب">
+    <div class="tile" style="--c:0;--r:2;--n:0"></div><div class="tile" style="--c:1;--r:2;--n:1"></div><div class="tile" style="--c:2;--r:2;--n:2"></div>
+    <div class="tile" style="--c:0;--r:1;--n:3"></div><div class="tile" style="--c:1;--r:1;--n:4"></div>
+    <div class="tile" style="--c:0;--r:0;--n:5"></div>
+    <div class="tile cross" style="--c:3;--r:2;--n:7"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M3.6 0h2.8v3.6H10v2.8H6.4V10H3.6V6.4H0V3.6h3.6z"/></svg></div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div>
+    <h2>مستشفى خاص متكامل في قلب بغداد</h2>
+    <p>نجمع الخدمات الطبية الأساسية والرعاية التخصصية المتقدمة في منظومة واحدة، فتتكامل الأقسام حول المريض بدل أن يتنقل هو بينها.</p>
+    <p>نضع سلامة المريض وكرامته وراحته في صميم كل قرار، ونعمل لنكون مرجعًا طبيًا في العراق والمنطقة.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>تخصصًا طبيًا</dt><dd>28</dd></div>
+    <div><dt>طبيبًا</dt><dd>45</dd></div>
+    <div><dt>عيادة استشارية</dt><dd>25</dd></div>
+    <div><dt>ساعة يوميًا للطوارئ</dt><dd>24</dd></div>
+  </dl>
+</section>
+
+<section class="lobby"><img src="img/lobby.jpg" alt="صالة الاستقبال والانتظار في المستشفى"></section>
+
+<section id="specialties">
+  <div class="spec-head">
+    <h2>أي طبيب تحتاج؟</h2>
+    <div class="search"><label for="q">ابحث باسم التخصص</label><input id="q" type="search" placeholder="مثلًا: القلب، الأطفال، الأسنان" autocomplete="off"></div>
+  </div>
+  <div class="groups" role="group" aria-label="تصفية التخصصات">
+    <button aria-pressed="true" data-g="">كل التخصصات</button><button aria-pressed="false" data-g="k">الأطفال</button><button aria-pressed="false" data-g="m">الطب الباطني</button><button aria-pressed="false" data-g="s">الجراحة</button><button aria-pressed="false" data-g="w">النسائية والتوليد</button>
+  </div>
+  <ul class="specs" id="list"></ul>
+  <p class="none" id="none" role="status" hidden>لا يوجد تخصص بهذا الاسم. اتصل على <a class="tel" href="tel:+9647716171616">0771 617 1616</a> وسنوجّهك إلى الطبيب المناسب.</p>
+</section>
+
+<section class="journey" id="journey">
+  <h2>من الاستقبال إلى المتابعة</h2>
+  <p>خمس خطوات مترابطة، وقد يختلف المسار بحسب حالة كل مريض.</p>
+  <ol class="steps">
+    <li style="--i:0;--bg:#24B9DE;--fg:#0A1538"><b>1</b><h3>الاستقبال</h3><p>نسجّل بياناتك ونوجّهك إلى القسم المناسب.</p></li>
+    <li style="--i:1;--bg:#5CCBE7;--fg:#0A1538"><b>2</b><h3>الاستشارة</h3><p>يفحصك الطبيب المختص في عيادته.</p></li>
+    <li style="--i:2;--bg:#2A66B2;--fg:#fff"><b>3</b><h3>التشخيص</h3><p>المختبر والتصوير في المبنى نفسه.</p></li>
+    <li style="--i:3;--bg:#1C4785;--fg:#fff"><b>4</b><h3>العلاج</h3><p>خطة يتفق عليها فريق من عدة تخصصات.</p></li>
+    <li style="--i:4;--bg:#0A1538;--fg:#fff"><b>5</b><h3>المتابعة</h3><p>نبقى معك بعد العلاج حتى تطمئن.</p></li>
+  </ol>
+</section>
+
+<section id="services">
+  <div class="er">
+    <strong>24</strong>
+    <div><h2>الطوارئ مفتوحة على مدار الساعة</h2><p>طوال أيام الأسبوع، بإشراف أطباء اختصاص.</p></div>
+    <a class="btn" href="tel:+9647716171616"><span class="tel">0771 617 1616</span></a>
+  </div>
+  <div class="serv">
+    <h2>كل ما يحتاجه علاجك في مكان واحد</h2>
+    <dl>
+      <div><dt>العيادات الاستشارية</dt><dd>25 عيادة تغطي التخصصات الأساسية والفرعية.</dd></div>
+      <div><dt>المختبر</dt><dd>فحوصات أساسية ومتقدمة بأجهزة حديثة، مع التركيز على سرعة النتائج ودقتها.</dd></div>
+      <div><dt>السونار</dt><dd>أجهزة من سيمنز، يتصدرها جهاز أكوسون سيكويا.</dd></div>
+      <div><dt>الصيدلية</dt><dd>أدوية أساسية ونادرة، إضافة إلى الأدوية الهرمونية والتخصصية.</dd></div>
+      <div><dt>الكافتيريا والمطعم</dt><dd>لخدمة المرضى والمرافقين داخل المستشفى.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="ins" id="insurance">
+  <div><h2>التأمين الصحي</h2><p>اتصل بنا قبل زيارتك لنتأكد من تغطية تأمينك للخدمة التي تحتاجها.</p></div>
+  <ul><li>التأمين الصحي الخاص بالمستشفى</li><li>التأمين الصحي الخاص بشركة الحمراء</li><li>تأمين وزارة العمل</li></ul>
+</section>
+
+<div class="contact" id="contact">
+  <div>
+    <h2>نحن في المنصور، شارع 14 رمضان</h2>
+    <dl>
+      <div><dt>العنوان</dt><dd>بغداد، المنصور، 14 رمضان، مقابل صاج الريف</dd></div>
+      <div><dt>الهاتف</dt><dd><a class="tel" href="tel:+9647716171616">0771 617 1616</a><br><a class="tel" href="tel:+9647716181616">0771 618 1616</a></dd></div>
+      <div><dt>البريد الإلكتروني</dt><dd><a href="mailto:info@ish-iq.com">info@ish-iq.com</a></dd></div>
+    </dl>
+    <div class="acts">
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=المستشفى+الاستشاري+التخصصي+المنصور+بغداد" target="_blank" rel="noopener">افتح الموقع في الخرائط</a>
+      <a class="btn ghost" href="tel:+9647716171616">اتصل بنا</a>
+    </div>
+  </div>
+  <img src="img/sign.jpg" alt="لافتة المستشفى على الواجهة الزجاجية الزرقاء">
+</div>
+</main>
+
+<footer>
+  <span>المستشفى الاستشاري التخصصي، بغداد، العراق</span>
+  <nav aria-label="حسابات التواصل"><a href="https://www.facebook.com/alistishari.hospital">فيسبوك</a><a href="https://www.instagram.com/istishari.hospital">إنستجرام</a></nav>
+</footer>
+
+<script>
+// k أطفال, m باطني, s جراحة, w نسائية
+const S=[['أمراض القلب للكبار','m'],['أمراض القلب للأطفال','k'],['الجهاز التنفسي للكبار','m'],['الجهاز التنفسي للأطفال','k'],['أمراض الكلى','m'],['أمراض الكلى للأطفال','k'],['الغدد الصم','m'],['الغدد الصم للأطفال','k'],['رعاية مرضى السكري','m'],['أمراض الجهاز الهضمي','m'],['أمراض الجملة العصبية','m'],['الفسلجة العصبية','m'],['الجراحة العامة','s'],['الجراحة المنظارية','s'],['جراحة الأطفال','ks'],['جراحة الأعصاب','s'],['جراحة الصدر والأوعية الدموية','s'],['جراحة العظام والكسور','s'],['الجراحة البولية','s'],['جراحة الأنف والأذن والحنجرة','s'],['النسائية والتوليد','w'],['العقم وأطفال الأنابيب','w'],['طب وجراحة الأسنان','s'],['الأمراض الجلدية',''],['التغذية','']];
+const list=document.getElementById('list'),q=document.getElementById('q'),none=document.getElementById('none');
+list.innerHTML=S.map(([n,g])=>`<li data-g="${g}">${n}</li>`).join('');
+const norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+let g='';
+function run(){let c=0;const terms=norm(q.value).split(/\s+/).map(t=>t.replace(/^ال(?=..)/,''));for(const li of list.children){const ok=li.dataset.g.includes(g)&&terms.every(t=>norm(li.textContent).includes(t));li.hidden=!ok;c+=ok}none.hidden=c>0}
+q.addEventListener('input',run);
+const menu=document.querySelector('.menu');menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false});
+document.querySelectorAll('.groups button').forEach(b=>b.addEventListener('click',()=>{g=b.dataset.g;document.querySelectorAll('.groups button').forEach(x=>x.setAttribute('aria-pressed',x===b));run()}));
+</script>
+</body>
+</html>
