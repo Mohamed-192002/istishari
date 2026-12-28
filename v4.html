@@ -56,7 +56,6 @@ h2{font-size:clamp(42px,5.6vw,92px)}
 .inside{position:relative;height:var(--H);min-height:480px;overflow:hidden}
 .inside::after{content:"";position:absolute;inset:auto 0 0;height:14%;background:linear-gradient(#0A0D1500 0%,#0A0D150f 15%,#0A0D1537 30%,#0A0D156c 45%,#0A0D15a5 60%,#0A0D15d7 75%,#0A0D15f8 90%,#0A0D15ff 100%)}
 .room{position:absolute;left:50%;top:50%;width:max(100vw,calc(max(var(--H),480px)*1.498));aspect-ratio:1.498;transform:translate(-50%,-50%);background:url(img/reception-night.jpg) center/100% 100%}
-.room p{position:absolute;right:16.5%;top:72.4%;font-family:var(--hand);font-weight:700;font-size:clamp(24px,calc(var(--H)*.062),3.4vw);line-height:1.4;color:var(--blue);transform:rotate(-1deg);white-space:nowrap}
 
 /* ---------- Everything below stays in the same night, lit by the same lamp ---------- */
 /* the facade's perforated panels, glowing */
@@ -177,8 +176,7 @@ footer a:hover{color:var(--lamp)}
   .canopy{grid-template-columns:1fr;justify-items:start;gap:4px}
   .lines{grid-row:auto;grid-column:auto;margin-top:14px;grid-template-columns:repeat(2,max-content)}.lines .call{padding-inline:clamp(10px,4.4vw,28px);font-size:clamp(15px,4.4vw,18px)}
   .canopy h1{font-size:min(11.4vw,9.4svh)}
-  .room{transform:translate(-70%,-50%)}
-  .room p{font-size:calc(var(--H)*.05)}
+  .inside{--H:78svh}.room{transform:translate(max(-70%,50vw - 100%),-50%)}
   .docs,.qs,.way,.pair{grid-template-columns:1fr}
   .shot{height:78svh}.pair .shot{height:62svh;min-height:420px}
   .shot figcaption,.pair .shot figcaption{display:block;padding-inline:var(--pad)}
@@ -219,7 +217,7 @@ footer a:hover{color:var(--lamp)}
   </div>
 </section>
 
-<section class="inside"><div class="room" role="img" aria-label="استقبال المستشفى: كاونتر أبيض مقوّس عليه اسم المستشفى بالذهبي"><p>تفضّل، شنو تحتاج؟</p></div></section>
+<section class="inside"><div class="room" role="img" aria-label="استقبال المستشفى: كاونتر أبيض مقوّس عليه اسم المستشفى بالذهبي"></div></section>
 
 <section class="spec perf" id="doctor">
   <header><h2>اختصاصاتنا، بمبنى واحد</h2><a class="call gold" href="tel:+9647716171616">اتصل واحجز</a></header>
