@@ -76,10 +76,10 @@ h2{font-size:clamp(42px,5.6vw,92px)}
 .door::after{content:"";position:absolute;inset:0;background:linear-gradient(#0A0D1500 52%,#0A0D15e6 94%)}
 .door.open::after{background:linear-gradient(#0A0D1500 22%,#0A0D15c4 60%,#0A0D15f0)}
 .door>div{position:absolute;z-index:1;inset:auto 0 0;padding:clamp(18px,2vw,34px)}
-.door h3{font-family:var(--hand);font-weight:700;font-size:clamp(23px,2.7vw,44px);line-height:1.5;white-space:nowrap}
+.door h3{font-family:var(--hand);font-weight:700;font-size:clamp(23px,2.3vw,40px);line-height:1.5;white-space:nowrap}
 .door h3 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:inherit}
 .door.open h3{color:var(--lamp);font-size:clamp(36px,3.9vw,64px)}
-.door ul{list-style:none;padding:0;display:none;grid-template-columns:repeat(2,max-content);gap:2px clamp(28px,4vw,72px);margin-top:10px;font-size:clamp(16px,1.25vw,19px);line-height:2.05;font-weight:400;white-space:nowrap}
+.door ul{list-style:none;padding:0;display:none;grid-template-columns:repeat(2,max-content);gap:2px clamp(24px,3vw,60px);margin-top:10px;font-size:clamp(16px,1.18vw,19px);line-height:2.05;font-weight:400;white-space:nowrap}
 .door.open ul{display:grid;animation:list .5s .22s both}
 @keyframes list{from{opacity:0;transform:translateY(14px)}}
 
@@ -142,6 +142,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 28px}
 footer a{text-decoration:none;padding:4px 0}
 footer a:hover{color:var(--lamp)}
 
+@media (max-width:1320px){.door ul{grid-template-columns:1fr}.doors{height:clamp(480px,70svh,620px)}}
 @media (max-width:1120px){
   .door.open{flex-grow:2.7}.door ul{grid-template-columns:1fr}.door>div{padding:16px 14px}.door.open>div{padding:22px}
   .bar>nav{display:none}.bar{gap:12px}.bar>.call{margin-inline-start:auto}
@@ -207,12 +208,13 @@ footer a:hover{color:var(--lamp)}
 <section class="inside"><div class="room" role="img" aria-label="استقبال المستشفى: كاونتر أبيض مقوّس عليه اسم المستشفى بالذهبي"><p>تفضّل، شنو تحتاج؟</p></div></section>
 
 <section class="spec perf" id="doctor">
-  <header><h2>28 اختصاص، بمبنى واحد</h2><a class="call gold" href="tel:+9647716171616">اتصل واحجز</a></header>
+  <header><h2>اختصاصاتنا، بمبنى واحد</h2><a class="call gold" href="tel:+9647716171616">اتصل واحجز</a></header>
   <div class="doors" id="doors">
-    <article class="door open"><img loading="lazy" src="img/spec-kids.jpg" alt="صالة الانتظار بمقاعدها الملونة" style="object-position:66% 60%"><div><h3><button type="button" aria-expanded="true">الأطفال</button></h3><ul><li>طب الأطفال وحديثي الولادة</li><li>أمراض القلب</li><li>الجهاز التنفسي</li><li>أمراض الكلى</li><li>السكري والغدد الصم</li><li>جراحة الأطفال</li></ul></div></article>
-    <article class="door"><img loading="lazy" src="img/spec-internal.jpg" alt="عيادة طبيب بمكتب ومقاعد" style="object-position:30% 50%"><div><h3><button type="button" aria-expanded="false">الباطنية</button></h3><ul><li>الطب الباطني</li><li>أمراض القلب</li><li>الجهاز التنفسي</li><li>الجهاز الهضمي</li><li>أمراض الكلى</li><li>السكري والغدد الصم</li><li>الجملة العصبية</li><li>الفسلجة العصبية</li></ul></div></article>
-    <article class="door"><img loading="lazy" src="img/spec-surgery.jpg" alt="غرفة الأشعة" style="object-position:56% 50%"><div><h3><button type="button" aria-expanded="false">الجراحة</button></h3><ul><li>الجراحة العامة</li><li>الجراحة المنظارية</li><li>العظام والكسور</li><li>المسالك البولية والذكورة</li><li>الأنف والأذن والحنجرة</li><li>جراحة الأعصاب</li><li>الصدر والأوعية الدموية</li></ul></div></article>
-    <article class="door"><img loading="lazy" src="img/spec-clinics.jpg" alt="صالة جلوس بيها زرع وضوء شمس" style="object-position:30% 50%"><div><h3><button type="button" aria-expanded="false">عيادات ثانية</button></h3><ul><li>النسائية والتوليد</li><li>العقم وأطفال الأنابيب</li><li>طب الأسرة</li><li>الأسنان</li><li>الجلدية</li><li>التغذية العلاجية والسمنة</li><li>القدم السكري والقرح</li></ul></div></article>
+    <article class="door open"><img loading="lazy" src="img/spec-kids.jpg" alt="صالة الانتظار بمقاعدها الملونة" style="object-position:66% 60%"><div><h3><button type="button" aria-expanded="true">الأطفال</button></h3><ul><li>طب الأطفال وحديثي الولادة</li><li>القلبية</li><li>الجهاز التنفسي</li><li>أمراض الكلى</li><li>السكري والغدد الصم</li><li>جراحة الأطفال</li><li>مركز قادر لحلول النطق البديلة</li></ul></div></article>
+    <article class="door"><img loading="lazy" src="img/spec-internal.jpg" alt="عيادة طبيب بمكتب ومقاعد" style="object-position:30% 50%"><div><h3><button type="button" aria-expanded="false">الباطنية</button></h3><ul><li>الطب الباطني</li><li>القلبية</li><li>الجهاز التنفسي</li><li>الجهاز الهضمي</li><li>أمراض الكلى</li><li>السكري والغدد الصم</li><li>الجملة العصبية</li><li>الفسلجة العصبية</li></ul></div></article>
+    <article class="door"><img loading="lazy" src="img/spec-surgery.jpg" alt="غرفة طبيب بيها سرير فحص" style="object-position:50% 50%"><div><h3><button type="button" aria-expanded="false">الجراحة</button></h3><ul><li>الجراحة العامة</li><li>الجراحة المنظارية</li><li>جراحة العظام والكسور</li><li>المسالك البولية والذكورة</li><li>الأنف والأذن والحنجرة</li><li>جراحة الأعصاب</li><li>الصدر والأوعية الدموية</li></ul></div></article>
+    <article class="door"><img loading="lazy" src="img/spec-clinics.jpg" alt="صالة جلوس بيها زرع وضوء شمس" style="object-position:30% 50%"><div><h3><button type="button" aria-expanded="false">العيادات</button></h3><ul><li>النسائية والولادة</li><li>العقم وأطفال الأنابيب</li><li>طب الألم</li><li>العلاج الطبيعي</li><li>طب الأسرة</li><li>الأسنان</li><li>الجلدية</li><li>التغذية العلاجية والسمنة</li><li>القدم السكري والقرح</li></ul></div></article>
+    <article class="door"><img loading="lazy" src="img/spec-ct.jpg" alt="جهاز المفراس من فيليبس" style="object-position:62% 40%"><div><h3><button type="button" aria-expanded="false">التشخيص</button></h3><ul><li>المفراس (CT)</li><li>الأشعة السينية (X-Ray)</li><li>السونار</li><li>المختبر والتحاليل</li></ul></div></article>
   </div>
 </section>
 
@@ -242,7 +244,7 @@ footer a:hover{color:var(--lamp)}
   <h2>قبل ما تجي</h2>
   <div>
     <details open><summary>التأمين مالتي يمشي عدكم؟<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></summary><p>نستقبل تأمين المستشفى الخاص، وتأمين شركة الحمراء، وتأمين وزارة العمل. إذا عندك غيرهم، اتصل ونگلك قبل ما تجي.</p></details>
-    <details><summary>أكدر أسوي تحاليلي عدكم؟<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></summary><p>إي. المختبر يسوي الفحوصات الأساسية والمتقدمة، وعدنا أجهزة سونار من سيمنز.</p></details>
+    <details><summary>أكدر أسوي تحاليلي عدكم؟<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></summary><p>إي. المختبر يسوي الفحوصات الأساسية والمتقدمة، وعدنا مفراس وأشعة وسونار بنفس المبنى.</p></details>
     <details><summary>ألگى الدوا بصيدليتكم؟<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></summary><p>صيدليتنا بيها الأدوية الأساسية والنادرة، والأدوية الهرمونية والتخصصية.</p></details>
     <details><summary>جاي ويا مريض، أكو مكان آكل بيه؟<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></summary><p>أكو كافتيريا ومطعم داخل المستشفى، للمرضى وللي وياهم.</p></details>
   </div>
