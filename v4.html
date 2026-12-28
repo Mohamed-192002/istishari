@@ -135,6 +135,18 @@ h2{font-size:clamp(42px,5.6vw,92px)}
 .way .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 60%}
 .way .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--canopy-night),#0A0D1500 18% 82%,var(--canopy-night)),linear-gradient(-90deg,var(--canopy-night),#0A0D1500 30%)}
 
+/* Map choice: a sheet from the bottom, phones and tablets only */
+.maps{position:fixed;inset:auto 0 0;width:100%;max-width:520px;margin:0 auto;border:0;padding:26px 20px calc(18px + env(safe-area-inset-bottom));background:#141A26;color:#fff;border-radius:26px 26px 0 0}
+.maps::backdrop{background:#05070cb3}
+.maps[open]{animation:sheet .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheet{from{transform:translateY(100%)}}
+.maps h2{font-size:32px;margin-bottom:14px;text-align:center}
+.maps a{display:flex;align-items:center;gap:16px;min-height:62px;padding:10px 20px;margin-bottom:10px;border-radius:18px;background:#ffffff14;text-decoration:none;font-weight:500;font-size:19px}
+.maps a:active{background:var(--lamp);color:var(--ink)}
+.maps svg{width:28px;flex:none;fill:none;stroke:var(--lamp);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.maps a:active svg{stroke:currentColor}
+.maps button{display:block;width:100%;min-height:52px;font:400 17px var(--text);color:#CBD3DD;background:none;border:0;cursor:pointer}
+
 /* ---------- Footer ---------- */
 footer{color:#98A5B5;padding:clamp(48px,5vw,84px) var(--pad) 44px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:30px 60px;font-size:16px}
 footer .vow{font-family:var(--hand);font-weight:700;color:#fff;font-size:clamp(28px,2.9vw,50px);line-height:1.6}
@@ -256,13 +268,20 @@ footer a:hover{color:var(--lamp)}
     <p class="big">مقابل صاج الريف</p>
     <p>المنصور، 14 رمضان، بغداد. تعرف المبنى من الشرايط المتموجة على واجهته.</p>
     <div class="nums"><a class="tel" href="tel:+9647716171616">0771 617 1616</a><a class="tel" href="tel:+9647716181616">0771 618 1616</a></div>
-    <a class="call gold" href="https://www.google.com/maps/search/?api=1&query=المستشفى+الاستشاري+التخصصي+المنصور+بغداد" target="_blank" rel="noopener">افتح الخريطة</a>
+    <a class="call gold" id="map" href="https://maps.google.com/?cid=16792648142172353910" target="_blank" rel="noopener">افتح الخريطة</a>
   </div>
   <div class="pic"><img loading="lazy" src="img/tower.jpg" alt="مبنى المستشفى وقت المغرب"></div>
 </section>
 </main>
 
 <footer><p class="vow">تميّزٌ في الطب، إنسانيةٌ في الرعاية، وثقةٌ في كل خطوة.</p><nav aria-label="حسابات المستشفى"><a href="mailto:info@ish-iq.com">info@ish-iq.com</a><a href="https://www.facebook.com/alistishari.hospital">فيسبوك</a><a href="https://www.instagram.com/istishari.hospital">إنستغرام</a></nav></footer>
+
+<dialog class="maps" id="maps" aria-labelledby="maps-title">
+  <h2 id="maps-title">بأي تطبيق نوصّلك؟</h2>
+  <a href="https://waze.com/ul?ll=33.3255972,44.3390404&amp;navigate=yes" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.500v-3.700l1.900-5A2 2 0 0 1 7.800 6.500h8.400a2 2 0 0 1 1.900 1.300l1.900 5v3.700M4 12.800h16M3.500 16.500h17M6 16.500v2M18 16.500v2M7.500 14.700h1.500M15 14.700h1.500"/></svg><span dir="ltr">Waze</span></a>
+  <a href="https://maps.google.com/?cid=16792648142172353910" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.300 7-12a7 7 0 0 0-14 0c0 5.700 7 12 7 12z"/><circle cx="12" cy="9.500" r="2.600"/></svg><span dir="ltr">Google Maps</span></a>
+  <button type="button">إلغاء</button>
+</dialog>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -275,6 +294,11 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play(e.ta
 seen.observe($('#night'));
 const bar=$('.bar'),veil=()=>bar.classList.toggle('moved',scrollY>40);addEventListener('scroll',veil,{passive:true});veil();
 const menu=$('.menu');menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false});
+
+/* Touch devices pick an app; a computer follows the link to Google Maps */
+const maps=$('#maps'),touch=matchMedia('(hover:none) and (pointer:coarse)');
+$('#map').addEventListener('click',e=>{if(touch.matches&&maps.showModal){e.preventDefault();maps.showModal()}});
+maps.addEventListener('click',e=>{if(e.target===maps||e.target.closest('a,button'))maps.close()});
 
 /* Specialties: hover with a mouse, tap or press Enter anywhere else */
 const doors=[...document.querySelectorAll('.door')];
