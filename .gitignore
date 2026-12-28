@@ -1,0 +1,7 @@
+# Original photos and videos from the hospital (about 2.6 GB), kept locally
+/صور المستشفى/
+*.ARW
+.claude/
+node_modules/
+dist/
+.angular/
