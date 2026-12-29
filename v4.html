@@ -141,6 +141,9 @@ h2{font-size:clamp(42px,5.6vw,92px)}
 
 /* Map choice: a sheet from the bottom, phones and tablets only */
 .maps{position:fixed;inset:auto 0 0;width:100%;max-width:520px;margin:0 auto;border:0;padding:26px 20px calc(18px + env(safe-area-inset-bottom));background:#141A26;color:#fff;border-radius:26px 26px 0 0}
+.maps p{text-align:center;font-size:20px;color:#CBD3DD;margin:-8px 0 16px}
+/* on a computer the choice opens in the middle of the screen */
+@media (hover:hover) and (pointer:fine){.maps{inset:0;margin:auto;height:fit-content;max-width:420px;padding-bottom:18px;border-radius:26px}.maps a:hover{background:#ffffff26}}
 .maps::backdrop{background:#05070cb3}
 .maps[open]{animation:sheet .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes sheet{from{transform:translateY(100%)}}
@@ -234,10 +237,10 @@ footer a:hover{color:var(--lamp)}
 
 <header class="bar">
   <a href="#top"><img src="img/logo-white.png" alt="المستشفى الاستشاري التخصصي"></a>
-  <nav aria-label="القائمة الرئيسية"><a href="#doctor">الاختصاصات</a><a href="#people">أطباؤنا</a><a href="#rooms">داخل المستشفى</a><a href="#questions">قبل زيارتك</a><a href="#way">موقعنا</a></nav>
+  <nav aria-label="القائمة الرئيسية"><a href="#doctor">الاختصاصات</a><a href="#people">أطباؤنا</a><a href="#rooms">داخل المستشفى</a><a href="#questions">قبل زيارتكم</a><a href="#way">موقعنا</a></nav>
   <a class="lang" id="lang" href="?lang=en" lang="en" hreflang="en" data-short="EN">English</a>
   <a class="call" href="tel:+9647716171616">اتصل</a>
-  <details class="menu"><summary><span>القائمة</span></summary><nav aria-label="قائمة الجوال"><a href="#doctor">الاختصاصات</a><a href="#people">أطباؤنا</a><a href="#rooms">داخل المستشفى</a><a href="#questions">قبل زيارتك</a><a href="#way">موقعنا</a></nav></details>
+  <details class="menu"><summary><span>القائمة</span></summary><nav aria-label="قائمة الجوال"><a href="#doctor">الاختصاصات</a><a href="#people">أطباؤنا</a><a href="#rooms">داخل المستشفى</a><a href="#questions">قبل زيارتكم</a><a href="#way">موقعنا</a></nav></details>
 </header>
 
 <main id="top">
@@ -255,7 +258,7 @@ footer a:hover{color:var(--lamp)}
 
 <div class="perf" aria-hidden="true"></div>
 <section class="spec" id="doctor">
-  <header><h2>اختصاصاتنا، في مبنى واحد</h2><a class="call gold" href="tel:+9647716171616">اتصل واحجز</a></header>
+  <header><h2>جميع الاختصاصات في مبنى واحد</h2><a class="call gold" href="tel:+9647716171616">اتصل واحجز</a></header>
   <div class="doors" id="doors">
     <article class="door open"><img loading="lazy" src="img/spec-kids.jpg" alt="صالة الانتظار بمقاعدها الملونة" style="object-position:66% 60%"><div><h3><button type="button" aria-expanded="true">الأطفال</button></h3><ul><li>طب الأطفال وحديثي الولادة</li><li>أمراض القلب</li><li>الجهاز التنفسي</li><li>أمراض الكلى</li><li>السكري والغدد الصماء</li><li>جراحة الأطفال</li><li>مركز قادر لحلول النطق البديلة</li></ul></div></article>
     <article class="door"><img loading="lazy" src="img/spec-internal.jpg" alt="عيادة طبيب فيها مكتب ومقاعد" style="object-position:30% 50%"><div><h3><button type="button" aria-expanded="false">الباطنية</button></h3><ul><li>الطب الباطني</li><li>أمراض القلب</li><li>الجهاز التنفسي</li><li>الجهاز الهضمي</li><li>أمراض الكلى</li><li>السكري والغدد الصماء</li><li>طب الأعصاب</li><li>الفسيولوجيا العصبية</li></ul></div></article>
@@ -267,22 +270,22 @@ footer a:hover{color:var(--lamp)}
 
 <div class="perf" aria-hidden="true"></div>
 <section id="rooms" aria-label="داخل المستشفى">
-  <figure class="shot"><img loading="lazy" src="img/clinic-night.jpg" alt="غرفة طبيب فيها نافذة كبيرة ومكتب خشبي"><figcaption><h2>الطبيب يستمع إليك</h2><p>أخبره بكل ما تشعر به، حتى لو بدا لك بسيطاً.</p></figcaption></figure>
+  <figure class="shot"><img loading="lazy" src="img/clinic-night.jpg" alt="غرفة طبيب فيها نافذة كبيرة ومكتب خشبي"><figcaption><h2>الاستشارة الطبية</h2><p>يستمع الطبيب إلى المريض بعناية، ويوضح له التشخيص وخطة العلاج.</p></figcaption></figure>
   <div class="perf" aria-hidden="true"></div>
   <div class="pair">
-    <figure class="shot"><img loading="lazy" src="img/sonar-night.jpg" alt="جهاز سونار سيمنز أكوسون سيكويا بجانب سرير الفحص" style="object-position:46% 50%"><figcaption><h2>نبحث عن السبب</h2><p>بجهاز السونار أكوسون سيكويا من سيمنز.</p></figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="img/sonar-night.jpg" alt="جهاز سونار سيمنز أكوسون سيكويا بجانب سرير الفحص" style="object-position:46% 50%"><figcaption><h2>الفحص بالسونار</h2><p>جهاز أكوسون سيكويا من سيمنز للتصوير بالموجات فوق الصوتية.</p></figcaption></figure>
     <div class="perf narrow" aria-hidden="true"></div>
-    <figure class="shot"><img loading="lazy" src="img/lab-night.jpg" alt="أجهزة التحليل في مختبر المستشفى" style="object-position:56% 50%"><figcaption><h2>تحاليلك هنا</h2><p>المختبر في المبنى نفسه، فلا تحتاج إلى الذهاب إلى مكان آخر.</p></figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="img/lab-night.jpg" alt="أجهزة التحليل في مختبر المستشفى" style="object-position:56% 50%"><figcaption><h2>المختبر</h2><p>تُجرى الفحوصات الأساسية والمتقدمة داخل المستشفى.</p></figcaption></figure>
   </div>
   <div class="perf" aria-hidden="true"></div>
-  <figure class="shot"><img loading="lazy" src="img/pharmacy-night.jpg" alt="صيدلية المستشفى ورفوف الأدوية"><figcaption><h2>ودواؤك معك</h2><p>الصيدلية في المبنى، تأخذ دواءك قبل أن تخرج.</p></figcaption></figure>
+  <figure class="shot"><img loading="lazy" src="img/pharmacy-night.jpg" alt="صيدلية المستشفى ورفوف الأدوية"><figcaption><h2>الصيدلية</h2><p>تتوفر الأدوية الأساسية والنادرة والتخصصية داخل المستشفى.</p></figcaption></figure>
 </section>
 
 <div class="perf" aria-hidden="true"></div>
 <section class="docs" id="people">
   <div>
-    <h2>أطباؤنا يشرحون لك، ولا يكتفون بكتابة الوصفة</h2>
-    <p>يتحدثون بكلام واضح. شاهد فيديوهاتهم على <a href="https://www.instagram.com/istishari.hospital">إنستغرام المستشفى</a>.</p>
+    <h2>أطباء اختصاصيون في خدمتكم</h2>
+    <p>تابعوا الفيديوهات التوعوية لأطبائنا على <a href="https://www.instagram.com/istishari.hospital">إنستغرام المستشفى</a>.</p>
     <dl class="count"><div><dt>طبيباً</dt><dd>45</dd></div><div><dt>اختصاصاً</dt><dd>28</dd></div><div><dt>عيادة</dt><dd>25</dd></div></dl>
   </div>
   <div class="reels">
@@ -294,9 +297,9 @@ footer a:hover{color:var(--lamp)}
 
 <div class="perf" aria-hidden="true"></div>
 <section class="qs" id="questions">
-  <h2>قبل زيارتك</h2>
+  <h2>قبل زيارتكم</h2>
   <div>
-    <details open><summary>هل تقبلون تأميني الصحي؟<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></summary><p>نقبل تأمين المستشفى الخاص، وتأمين شركة الحمراء، وتأمين وزارة العمل. إذا كان تأمينك من جهة أخرى، فاتصل بنا قبل زيارتك.</p></details>
+    <details open><summary>هل تقبلون تأميني الصحي؟<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></summary><p>يقبل المستشفى تأمينه الخاص، وتأمين شركة الحمراء، وتأمين وزارة العمل. وللاستفسار عن الجهات الأخرى، يرجى الاتصال بنا قبل الزيارة.</p></details>
     <details><summary>هل يمكنني إجراء التحاليل لديكم؟<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></summary><p>نعم. يجري المختبر الفحوصات الأساسية والمتقدمة، ولدينا تصوير مقطعي وأشعة وسونار في المبنى نفسه.</p></details>
     <details><summary>هل أجد دوائي في صيدليتكم؟<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></summary><p>توفّر صيدليتنا الأدوية الأساسية والنادرة، والأدوية الهرمونية والتخصصية.</p></details>
     <details><summary>أرافق مريضاً، فهل يوجد مكان لتناول الطعام؟<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg></summary><p>نعم، داخل المستشفى كافتيريا ومطعم للمرضى ومرافقيهم.</p></details>
@@ -307,7 +310,7 @@ footer a:hover{color:var(--lamp)}
 <section class="way" id="way">
   <div>
     <h2>المنصور، 14 رمضان، بغداد</h2>
-    <p>ستعرف المبنى من الأشرطة المتموجة على واجهته.</p>
+    <p>يتميز المبنى بالأشرطة المتموجة على واجهته.</p>
     <div class="nums"><a class="tel" href="tel:+9647716171616">0771 617 1616</a><a class="tel" href="tel:+9647716181616">0771 618 1616</a></div>
     <a class="call gold" id="map" href="https://maps.google.com/?cid=16792648142172353910" target="_blank" rel="noopener">افتح الخريطة</a>
   </div>
@@ -324,11 +327,22 @@ footer a:hover{color:var(--lamp)}
   <button type="button">إلغاء</button>
 </dialog>
 
+<dialog class="maps" id="reach" aria-labelledby="reach-title">
+  <h2 id="reach-title">تواصلوا معنا</h2>
+  <p class="tel" id="reach-num"></p>
+  <a id="reach-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 20.500l1.200-4.300a8.700 8.700 0 1 1 3.200 3.100z"/><path d="M8.900 8.300c-.6 2.900 3.500 7 6.500 6.700l.9-1.700-2.100-1.200-1 .9c-1-.5-1.900-1.400-2.300-2.400l.9-.9-1.100-2.200z"/></svg><span>واتساب</span></a>
+  <a id="reach-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.200 3.500h3.300l1.700 4.300-2.200 1.500a12 12 0 0 0 6.700 6.700l1.500-2.200 4.300 1.700v3.300a1.800 1.800 0 0 1-2 1.800A16.700 16.700 0 0 1 3.400 5.500a1.800 1.800 0 0 1 1.800-2z"/></svg><span>مكالمة هاتفية</span></a>
+  <button type="button">إلغاء</button>
+</dialog>
+
 <script>
 const $=s=>document.querySelector(s);
 
 /* Arabic is in the page; English is laid over it. ?lang=en opens the page in English */
 const EN={
+  "تواصلوا معنا":"Contact us",
+  "واتساب":"WhatsApp",
+  "مكالمة هاتفية":"Phone call",
   "المستشفى الاستشاري التخصصي، بغداد":"Al-Istishari Specialized Hospital, Baghdad",
   "المستشفى الاستشاري التخصصي":"Al-Istishari Specialized Hospital",
   "القائمة الرئيسية":"Main menu",
@@ -337,7 +351,7 @@ const EN={
   "الاختصاصات":"Specialties",
   "أطباؤنا":"Our doctors",
   "داخل المستشفى":"Inside",
-  "قبل زيارتك":"Before you visit",
+  "قبل زيارتكم":"Before you visit",
   "موقعنا":"Find us",
   "اتصل":"Call",
   "واجهة المستشفى الاستشاري التخصصي ليلاً واسمه مضاء":"The hospital façade at night with its name lit in gold",
@@ -345,7 +359,7 @@ const EN={
   "24 ساعة":"24 hours",
   "الطوارئ مفتوحة، ليلاً ونهاراً":"Emergency open day and night",
   "استقبال المستشفى: مكتب أبيض مقوّس خلفه اسم المستشفى بالذهبي":"Hospital reception: a curved white desk with the hospital name in gold behind it",
-  "اختصاصاتنا، في مبنى واحد":"All our specialties, in one building",
+  "جميع الاختصاصات في مبنى واحد":"All specialties in one building",
   "اتصل واحجز":"Call to book",
   "صالة الانتظار بمقاعدها الملونة":"The waiting hall with its coloured seats",
   "الأطفال":"Children",
@@ -389,19 +403,19 @@ const EN={
   "السونار":"Ultrasound",
   "المختبر والتحاليل":"Laboratory tests",
   "غرفة طبيب فيها نافذة كبيرة ومكتب خشبي":"A doctor's office with a large window and a wooden desk",
-  "الطبيب يستمع إليك":"The doctor listens",
-  "أخبره بكل ما تشعر به، حتى لو بدا لك بسيطاً.":"Say everything you feel, even if it seems minor.",
+  "الاستشارة الطبية":"Medical consultation",
+  "يستمع الطبيب إلى المريض بعناية، ويوضح له التشخيص وخطة العلاج.":"Our doctors listen carefully, then explain the diagnosis and the treatment plan.",
   "جهاز سونار سيمنز أكوسون سيكويا بجانب سرير الفحص":"A Siemens Acuson Sequoia ultrasound beside the examination bed",
-  "نبحث عن السبب":"We find the cause",
-  "بجهاز السونار أكوسون سيكويا من سيمنز.":"With the Acuson Sequoia ultrasound by Siemens.",
+  "الفحص بالسونار":"Ultrasound",
+  "جهاز أكوسون سيكويا من سيمنز للتصوير بالموجات فوق الصوتية.":"Imaging with the Siemens Acuson Sequoia.",
   "أجهزة التحليل في مختبر المستشفى":"Analysers in the hospital laboratory",
-  "تحاليلك هنا":"Your tests, done here",
-  "المختبر في المبنى نفسه، فلا تحتاج إلى الذهاب إلى مكان آخر.":"The laboratory is in the same building.",
+  "المختبر":"Laboratory",
+  "تُجرى الفحوصات الأساسية والمتقدمة داخل المستشفى.":"Basic and advanced tests, carried out inside the hospital.",
   "صيدلية المستشفى ورفوف الأدوية":"The hospital pharmacy and its shelves",
-  "ودواؤك معك":"Leave with your medicine",
-  "الصيدلية في المبنى، تأخذ دواءك قبل أن تخرج.":"The pharmacy is in the building. Collect it on your way out.",
-  "أطباؤنا يشرحون لك، ولا يكتفون بكتابة الوصفة":"Our doctors explain, not just prescribe",
-  "يتحدثون بكلام واضح. شاهد فيديوهاتهم على":"They speak plainly. Watch their videos on",
+  "الصيدلية":"Pharmacy",
+  "تتوفر الأدوية الأساسية والنادرة والتخصصية داخل المستشفى.":"Essential, rare and specialist medicines, available inside the hospital.",
+  "أطباء اختصاصيون في خدمتكم":"Specialist doctors at your service",
+  "تابعوا الفيديوهات التوعوية لأطبائنا على":"Watch our doctors' health videos on",
   "إنستغرام المستشفى":"the hospital's Instagram",
   "طبيباً":"doctors",
   "اختصاصاً":"specialties",
@@ -410,7 +424,7 @@ const EN={
   "فيديو: 25 سنة من قِصر الساق":"Video: 25 years with a shortened leg",
   "فيديو: الأكل ليلاً يزيد وزنك":"Video: eating at night will make you gain weight",
   "هل تقبلون تأميني الصحي؟":"Do you accept my insurance?",
-  "نقبل تأمين المستشفى الخاص، وتأمين شركة الحمراء، وتأمين وزارة العمل. إذا كان تأمينك من جهة أخرى، فاتصل بنا قبل زيارتك.":"We accept the hospital's own insurance, Al-Hamraa insurance and Ministry of Labour insurance. If yours is different, call us before you visit.",
+  "يقبل المستشفى تأمينه الخاص، وتأمين شركة الحمراء، وتأمين وزارة العمل. وللاستفسار عن الجهات الأخرى، يرجى الاتصال بنا قبل الزيارة.":"We accept the hospital's own insurance, Al-Hamraa insurance and Ministry of Labour insurance. If yours is different, call us before you visit.",
   "هل يمكنني إجراء التحاليل لديكم؟":"Can I have my tests done here?",
   "نعم. يجري المختبر الفحوصات الأساسية والمتقدمة، ولدينا تصوير مقطعي وأشعة وسونار في المبنى نفسه.":"Yes. The laboratory runs basic and advanced tests, and CT, X-ray and ultrasound are in the same building.",
   "هل أجد دوائي في صيدليتكم؟":"Will your pharmacy have my medicine?",
@@ -418,7 +432,7 @@ const EN={
   "أرافق مريضاً، فهل يوجد مكان لتناول الطعام؟":"I'm with a patient. Is there somewhere to eat?",
   "نعم، داخل المستشفى كافتيريا ومطعم للمرضى ومرافقيهم.":"Yes. The hospital has a cafeteria and a restaurant for patients and companions.",
   "المنصور، 14 رمضان، بغداد":"14 Ramadan Street, Mansour, Baghdad",
-  "ستعرف المبنى من الأشرطة المتموجة على واجهته.":"Look for the rippling bands across the front of the building.",
+  "يتميز المبنى بالأشرطة المتموجة على واجهته.":"Look for the rippling bands across the front of the building.",
   "افتح الخريطة":"Open the map",
   "مبنى المستشفى عند الغروب":"The hospital building at sunset",
   "تميّزٌ في الطب، إنسانيةٌ في الرعاية، وثقةٌ في كل خطوة.":"Excellence in medicine, humanity in care, trust at every step.",
@@ -449,7 +463,13 @@ const menu=$('.menu');menu.addEventListener('click',e=>{if(e.target.closest('a')
 /* Touch devices pick an app; a computer follows the link to Google Maps */
 const maps=$('#maps'),touch=matchMedia('(hover:none) and (pointer:coarse)');
 $('#map').addEventListener('click',e=>{if(touch.matches&&maps.showModal){e.preventDefault();maps.showModal()}});
-maps.addEventListener('click',e=>{if(e.target===maps||e.target.closest('a,button'))maps.close()});
+document.querySelectorAll('.maps').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('a,button'))d.close()}));
+
+/* Every phone link asks first: WhatsApp or a call. Without script it simply calls */
+const reach=$('#reach');
+document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('click',e=>{if(!reach.showModal)return;e.preventDefault();
+  const n=a.getAttribute('href').slice(4);$('#reach-num').textContent=n.replace(/^\+964(\d{3})(\d{3})(\d{4})$/,'0$1 $2 $3');
+  $('#reach-wa').href='https://wa.me/'+n.slice(1);$('#reach-call').href='tel:'+n;reach.showModal()}));
 
 /* Specialties: hover with a mouse, tap or press Enter anywhere else */
 const doors=[...document.querySelectorAll('.door')];
