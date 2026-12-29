@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>المستشفى الاستشاري التخصصي، بغداد</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,6 +145,9 @@ h2{font-size:clamp(42px,5.6vw,92px)}
 .maps p{text-align:center;font-size:20px;color:#CBD3DD;margin:-8px 0 16px}
 /* on a computer the choice opens in the middle of the screen */
 @media (hover:hover) and (pointer:fine){.maps{inset:0;margin:auto;height:fit-content;max-width:420px;padding-bottom:18px;border-radius:26px}.maps a:hover{background:#ffffff26}}
+.maps:not([open]){display:none}
+/* browsers without showModal (older phones, some in-app browsers) */
+.maps.plain{display:block;z-index:30;box-shadow:0 0 0 200vmax #05070cb3}
 .maps::backdrop{background:#05070cb3}
 .maps[open]{animation:sheet .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes sheet{from{transform:translateY(100%)}}
@@ -461,15 +465,19 @@ const bar=$('.bar'),veil=()=>bar.classList.toggle('moved',scrollY>40);addEventLi
 const menu=$('.menu');menu.addEventListener('click',e=>{if(e.target.closest('a'))menu.open=false});
 
 /* Touch devices pick an app; a computer follows the link to Google Maps */
+const show=d=>{if(d.showModal)d.showModal();else{d.setAttribute('open','');d.classList.add('plain')}};
+const hide=d=>{if(d.classList.contains('plain')){d.classList.remove('plain');d.removeAttribute('open')}else d.close()};
 const maps=$('#maps'),touch=matchMedia('(hover:none) and (pointer:coarse)');
-$('#map').addEventListener('click',e=>{if(touch.matches&&maps.showModal){e.preventDefault();maps.showModal()}});
-document.querySelectorAll('.maps').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('a,button'))d.close()}));
+$('#map').addEventListener('click',e=>{if(touch.matches){e.preventDefault();show(maps)}});
+document.querySelectorAll('.maps').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('a,button'))hide(d)}));
+document.addEventListener('click',e=>{const d=$('.maps.plain');if(d&&!d.contains(e.target)){e.preventDefault();hide(d)}},true);
+addEventListener('keydown',e=>{const d=$('.maps.plain');if(d&&e.key==='Escape')hide(d)});
 
 /* Every phone link asks first: WhatsApp or a call. Without script it simply calls */
 const reach=$('#reach');
-document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('click',e=>{if(!reach.showModal)return;e.preventDefault();
+document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
   const n=a.getAttribute('href').slice(4);$('#reach-num').textContent=n.replace(/^\+964(\d{3})(\d{3})(\d{4})$/,'0$1 $2 $3');
-  $('#reach-wa').href='https://wa.me/'+n.slice(1);$('#reach-call').href='tel:'+n;reach.showModal()}));
+  $('#reach-wa').href='https://wa.me/'+n.slice(1);$('#reach-call').href='tel:'+n;show(reach)}));
 
 /* Specialties: hover with a mouse, tap or press Enter anywhere else */
 const doors=[...document.querySelectorAll('.door')];
